@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Reaction Timer Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0F172A;
+      color: #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      padding: 1rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+    }
+    #ui {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    button {
+      background: #1E293B;
+      color: #F1F5F9;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #334155;
+    }
+    #status {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #94A3B8;
+    }
+    #stats {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #94A3B8;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>3D Reaction Timer</header>
+  <div id="ui">
+    <button id="startBtn">Start</button>
+    <button id="resetBtn">Reset</button>
+    <div id="status">Press Start to begin</div>
+    <div id="stats">Attempts: 0 | Best: - | Avg: -</div>
+  </div>
+  <div id="sceneContainer"></div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    const container = document.getElementById('sceneContainer');
+    const statusEl = document.getElementById('status');
+    const statsEl = document.getElementById('stats');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Game State
+    let waiting = false;
+    let ready = false;
+    let startTime = 0;
+    let timeoutId = null;
+
+    let attempts = 0;
+    let best = null;
+    let total = 0;
+
+    // THREE.js Setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0F172A');
+
+    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 3;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight * 0.7);
+    container.appendChild(renderer.domElement);
+
+    const light = new THREE.PointLight(0xffffff, 1.2);
+    light.position.set(2, 2, 2);
+    scene.add(light);
+
+    const geometry = new THREE.BoxGeometry(1, 1, 1);
+    const material = new THREE.MeshStandardMaterial({ color: '#1E293B' });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.x += 0.01;
+      cube.rotation.y += 0.015;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Handle resizing
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / (window.innerHeight * 0.7);
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight * 0.7);
+    });
+
+    function updateStats() {
+      const avg = attempts ? (total / attempts).toFixed(1) : '-';
+      statsEl.textContent = `Attempts: ${attempts} | Best: ${best ?? '-'} ms | Avg: ${avg} ms`;
+    }
+
+    function startGame() {
+      if (waiting || ready) return;
+      waiting = true;
+      cube.material.color.set('#F59E0B'); // waiting color
+      statusEl.textContent = 'Wait for green...';
+
+      const delay = Math.random() * 4000 + 1000;
+      timeoutId = setTimeout(() => {
+        waiting = false;
+        ready = true;
+        cube.material.color.set('#10B981');
+        statusEl.textContent = 'GO! Tap or click NOW!';
+        startTime = performance.now();
+      }, delay);
+    }
+
+    function resetGame() {
+      waiting = false;
+      ready = false;
+      clearTimeout(timeoutId);
+      cube.material.color.set('#1E293B');
+      statusEl.textContent = 'Press Start to begin';
+      attempts = 0;
+      best = null;
+      total = 0;
+      updateStats();
+    }
+
+    function recordReaction() {
+      if (waiting) {
+        clearTimeout(timeoutId);
+        waiting = false;
+        cube.material.color.set('#EF4444');
+        statusEl.textContent = 'False start! Too early.';
+        return;
+      }
+
+      if (ready) {
+        ready = false;
+        const reactionTime = Math.round(performance.now() - startTime);
+        cube.material.color.set('#3B82F6');
+        statusEl.textContent = `Reaction Time: ${reactionTime} ms`;
+
+        attempts++;
+        total += reactionTime;
+        if (!best || reactionTime < best) best = reactionTime;
+        updateStats();
+      }
+    }
+
+    startBtn.addEventListener('click', startGame);
+    resetBtn.addEventListener('click', resetGame);
+    window.addEventListener('pointerdown', recordReaction);
+  </script>
+</body>
+</html>
