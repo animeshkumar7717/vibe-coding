@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliment & Joke Card</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome (for corner icons) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card-wrapper">
+      <div class="playing-card">
+        <!-- Corner circles -->
+        <div class="corner-circle corner-circle--top-right">
+          <span class="corner-icon" id="cornerIconTop"></span>
+        </div>
+        <div class="corner-circle corner-circle--bottom-left">
+          <span class="corner-icon" id="cornerIconBottom"></span>
+        </div>
+
+        <!-- Card content -->
+        <div class="card-content">
+          <h1 class="app-title">Kind Words & Giggles</h1>
+          <p
+            id="mainText"
+            class="card-main-text"
+            aria-live="polite"
+          >
+            You’re doing better than you think you are.
+          </p>
+          <p
+            id="punchlineText"
+            class="card-punchline-text"
+            aria-live="polite"
+          ></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls outside the card -->
+    <div class="controls">
+      <button
+        id="complimentBtn"
+        class="control-btn control-btn--primary"
+        type="button"
+      >
+        Get a New Compliment
+      </button>
+      <button
+        id="jokeBtn"
+        class="control-btn control-btn--secondary"
+        type="button"
+      >
+        Get a New Joke
+      </button>
+    </div>
+
+    <footer class="app-footer">
+      <p>Spread a little kindness and a few laughs ✨</p>
+    </footer>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

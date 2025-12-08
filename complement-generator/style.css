@@ -1,0 +1,258 @@
+/* -------------------------------------------------------
+   GLOBAL RESET
+------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --text-color: #f5f5f7;
+
+  /* Midnight Theme */
+  --card-bg: #2a2b3d;
+  --accent-primary: #ff6b6b;
+  --accent-secondary: #4ecdc4;
+  --accent-hover: #ffd166;
+
+  --shadow-card: 0 18px 35px rgba(0, 0, 0, 0.35);
+  --radius-card: 30px;
+
+  --transition-fast: 0.2s ease-out;
+  --transition-med: 0.35s ease-out;
+
+  --title-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  --main-text-size: clamp(1rem, 2vw, 1.4rem);
+  --punchline-size: clamp(0.9rem, 2vw, 1.3rem);
+  --btn-size: clamp(0.8rem, 1.4vw, 1rem);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* REMOVE ALL SCROLLING */
+  color: var(--text-color);
+  font-family: "Lato", sans-serif;
+  position: relative;
+}
+
+/* -------------------------------------------------------
+   5 BACKGROUND COLORS CYCLING EVERY 2 SECONDS
+------------------------------------------------------- */
+
+body {
+  animation: bgCycle 10s infinite alternate ease-in-out;
+}
+
+@keyframes bgCycle {
+  0% {
+    background-color: #1e1e2f;
+  }
+  25% {
+    background-color: #2a2a40;
+  }
+  50% {
+    background-color: #242437;
+  }
+  75% {
+    background-color: #1b1b28;
+  }
+  100% {
+    background-color: #2d2d3f;
+  }
+}
+
+/* -------------------------------------------------------
+   APP LAYOUT
+------------------------------------------------------- */
+
+.app {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevent scrollbars */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden; /* Stops overflow issues */
+}
+
+
+/* -------------------------------------------------------
+   PLAYING CARD (Scalable, responsive, fits all screens)
+------------------------------------------------------- */
+
+.playing-card {
+  position: relative;
+
+  /* Maintain playing card ratio */
+  aspect-ratio: 7 / 10;
+
+  /* Fit the screen at 100% zoom ALWAYS */
+  height: calc(100vh - 180px); /* Prevents buttons from pushing off-screen */
+
+  /* Ensure it cannot exceed width */
+  max-width: 90vw;
+
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1rem, 2vw, 2rem);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+/* -------------------------------------------------------
+   CARD CONTENT
+------------------------------------------------------- */
+
+.card-content {
+  max-width: 85%;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vh, 2rem);
+}
+
+.app-title {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: var(--title-size);
+  opacity: 0.85;
+}
+
+.card-main-text {
+  font-family: "Nunito", sans-serif;
+  font-size: var(--main-text-size);
+  line-height: 1.6;
+  min-height: 4em;
+  transition: opacity var(--transition-med), transform var(--transition-med);
+}
+
+.card-punchline-text {
+  font-family: "Nunito", sans-serif;
+  font-size: var(--punchline-size);
+  font-weight: 600;
+  color: var(--accent-hover);
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-med), transform var(--transition-med);
+}
+
+.card-punchline-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------
+   CORNER CIRCLES
+------------------------------------------------------- */
+
+.corner-circle {
+  position: absolute;
+  width: clamp(55px, 10vh, 90px);
+  height: clamp(55px, 10vh, 90px);
+
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.25);
+}
+
+.corner-circle--top-right {
+  top: clamp(10px, 2vh, 20px);
+  right: clamp(10px, 2vh, 20px);
+}
+
+.corner-circle--bottom-left {
+  bottom: clamp(10px, 2vh, 20px);
+  left: clamp(10px, 2vh, 20px);
+}
+
+.corner-icon,
+.corner-icon i {
+  font-size: clamp(1.3rem, 3vh, 2rem);
+  color: white;
+}
+
+/* -------------------------------------------------------
+   BUTTONS
+------------------------------------------------------- */
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  margin-bottom: 0.5rem;
+}
+
+.control-btn {
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: none;
+
+  font-size: var(--btn-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition: transform var(--transition-fast), 
+              background-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.control-btn--primary {
+  background: var(--accent-primary);
+  color: white;
+  box-shadow: 0 10px 18px rgba(255, 107, 107, 0.35);
+}
+
+.control-btn--secondary {
+  background: var(--accent-secondary);
+  color: white;
+  box-shadow: 0 10px 18px rgba(78, 205, 196, 0.35);
+}
+
+.control-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* -------------------------------------------------------
+   FOOTER
+------------------------------------------------------- */
+
+.app-footer {
+  margin-top: 0.2rem;
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  opacity: 0.7;
+}
