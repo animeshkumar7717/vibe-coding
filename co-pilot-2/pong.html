@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pong — Player vs AI</title>
+  <link rel="stylesheet" href="pong.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Pong — Player vs AI</h1>
+    <p class="hint">Controls: <strong>W / S</strong>, <strong>↑ / ↓</strong> or move your mouse over the canvas.</p>
+
+    <div class="game-area">
+      <canvas id="game" width="800" height="500" tabindex="0"></canvas>
+      <div id="hud" class="hud">
+        <span id="score-left">0</span>
+        <span class="sep">—</span>
+        <span id="score-right">0</span>
+      </div>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="panel">
+          <h2 id="winner-text">Player Wins</h2>
+          <p id="score-text">7 — 4</p>
+          <div class="controls">
+            <button id="restart">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>First to <strong>7</strong> points wins.</small>
+    </footer>
+  </main>
+
+  <script src="pong.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General Template</title>
+  <meta name="description" content="A general-purpose HTML template for the project">
+  <link rel="stylesheet" href="/palette-font-kit/style.css" />
+  <style>
+    /* Minimal reset and layout helpers */
+    :root{--max-w:1100px;--pad:1rem}
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111}
+    .wrap{max-width:var(--max-w);margin:0 auto;padding:var(--pad)}
+    header,footer{background:#f6f6f8;padding:.75rem}
+    nav a{margin-right:1rem;color:#0366d6;text-decoration:none}
+    main{padding:1rem 0}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Project — General Template</h1>
+    <nav>
+      <a href="/index.html">Home</a>
+      <a href="/co-pilot/index.html">Co-Pilot</a>
+      <a href="/palette-font-kit/index.html">Palette Kit</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Welcome</h2>
+      <p>This is a general-purpose HTML file you can copy or adapt for new pages. Replace this content with your project-specific markup.</p>
+    </section>
+
+    <section>
+      <h3>Usage</h3>
+      <ul>
+        <li>Update the <code>&lt;title&gt;</code> and <code>&lt;meta&gt;</code> description</li>
+        <li>Link your stylesheet(s) or scripts as needed</li>
+        <li>Remove or edit sections to match your page's content</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <small>&copy; <span id="year"></span> Your Project</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
