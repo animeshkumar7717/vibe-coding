@@ -1,0 +1,1703 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en" class="theme-light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Random Aesthetic Generator</title>
+
+  <!-- UI shell fonts only (never used for generated preview): Inter + Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ===========================
+       Random Aesthetic Generator
+       UI Chrome Design System
+       - Neutral background (light/dark)
+       - Single accent: indigo #6366f1
+       - Cards, rounded corners, soft shadow
+       - Accessible focus rings + reduced motion support
+       Note: Generated palette/colors never style the app shell.
+       =========================== */
+
+    :root{
+      --bg: #f9fafb;
+      --surface: #ffffff;
+      --surface-2: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: rgba(17,24,39,.12);
+      --shadow: 0 10px 28px rgba(17,24,39,.08);
+      --accent: #6366f1;
+      --accent-2: rgba(99,102,241,.12);
+      --danger: #ef4444;
+      --modal-surface: #ffffff;
+      --modal-surface-2: #f3f4f6;
+
+      --radius: 16px;
+      --radius-sm: 12px;
+
+      --container: 1120px;
+
+      --focus: 0 0 0 3px rgba(99,102,241,.35);
+
+      --trans-fast: 150ms;
+      --trans: 220ms;
+
+      /* Preview is fixed-neutral, independent of theme (requirement) */
+      --preview-bg: #ffffff;
+      --preview-border: rgba(17,24,39,.10);
+
+      /* Generated fonts are scoped to preview only */
+      --gen-heading-font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --gen-body-font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    html.theme-dark{
+      --bg: #1e1e1e;
+      --surface: rgba(255,255,255,.06);
+      --surface-2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --border: rgba(255,255,255,.14);
+      --shadow: 0 18px 44px rgba(0,0,0,.36);
+      --accent-2: rgba(99,102,241,.18);
+      --modal-surface: #111214;
+      --modal-surface-2: #16181b;
+      /* preview stays neutral and unchanged */
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a{ color: inherit; }
+
+    /* Utility */
+    .sr-only{
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    .container{
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 22px 16px 28px;
+    }
+
+    header{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0 18px;
+    }
+
+    .brand{
+      display: grid;
+      gap: 4px;
+    }
+
+    .brand h1{
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(18px, 2.4vw, 24px);
+      line-height: 1.15;
+    }
+
+    .brand p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .top-actions{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .switch{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+
+    .switch label{
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle{
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.06);
+      cursor: pointer;
+      transition: transform var(--trans), background var(--trans);
+    }
+
+    html.theme-dark .toggle{
+      background: rgba(255,255,255,.10);
+    }
+
+    .toggle:focus-visible{ outline: none; box-shadow: var(--focus); }
+
+    .toggle::after{
+      content:"";
+      position:absolute;
+      top: 50%;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transform: translateY(-50%);
+      transition: transform var(--trans);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+
+    html.theme-dark .toggle::after{
+      transform: translate(20px, -50%);
+    }
+
+    main{
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px){
+      main{ grid-template-columns: 1fr; }
+    }
+
+    .stack{
+      display: grid;
+      gap: 16px;
+    }
+
+    .card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+
+    .card-header{
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header h2{
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .meta{
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .card-body{
+      padding: 16px;
+    }
+
+    /* Controls */
+    .controls{
+      display: grid;
+      gap: 12px;
+    }
+
+    .control-row{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn{
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: 600 14px/1 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform var(--trans-fast), background var(--trans), border-color var(--trans), box-shadow var(--trans);
+      user-select: none;
+    }
+
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(99,102,241,.35); }
+    .btn:active{ transform: translateY(0px); }
+    .btn:focus-visible{ outline: none; box-shadow: var(--focus); }
+
+    .btn-primary{
+      background: var(--accent);
+      border-color: rgba(0,0,0,.06);
+      color: white;
+      box-shadow: 0 12px 26px rgba(99,102,241,.22);
+    }
+
+    .btn-primary:hover{ border-color: rgba(0,0,0,.02); box-shadow: 0 16px 34px rgba(99,102,241,.26); }
+
+    .btn-ghost{
+      background: transparent;
+    }
+
+    .btn-danger{
+      background: transparent;
+      border-color: rgba(239,68,68,.35);
+      color: var(--danger);
+    }
+    .btn-danger:hover{ border-color: rgba(239,68,68,.55); }
+
+    .pillset{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill{
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font: 600 12px/1 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      cursor: pointer;
+      transition: background var(--trans), border-color var(--trans), transform var(--trans-fast);
+    }
+    .pill:hover{ border-color: rgba(99,102,241,.35); transform: translateY(-1px); }
+    .pill:focus-visible{ outline: none; box-shadow: var(--focus); }
+
+    .pill[aria-pressed="true"]{
+      background: var(--accent-2);
+      border-color: rgba(99,102,241,.35);
+      color: var(--text);
+    }
+
+    /* Palette */
+    .swatches{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .swatch{
+      width: 100%;
+      min-width: 140px;
+      flex: 1 1 155px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: transparent;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--trans-fast), border-color var(--trans), box-shadow var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch:hover{
+      transform: translateY(-1px);
+      border-color: rgba(99,102,241,.35);
+    }
+    .swatch:focus-visible{ outline: none; box-shadow: var(--focus); }
+
+    .swatch-color{
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .swatch-meta{
+      display: grid;
+      gap: 6px;
+      padding-top: 10px;
+    }
+
+    .hex{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-weight: 650;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badges{
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.04);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    html.theme-dark .badge{ background: rgba(255,255,255,.06); }
+
+    .badge strong{
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .badge-pass{
+      border-color: rgba(16,185,129,.35);
+    }
+    .badge-fail{
+      border-color: rgba(239,68,68,.35);
+    }
+
+    .copy-tag{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.04);
+      border-radius: 8px;
+      padding: 2px 6px;
+      color: var(--muted);
+    }
+    html.theme-dark .kbd{ background: rgba(255,255,255,.06); }
+
+    /* Fonts + Preview */
+    .font-row{
+      display: grid;
+      gap: 10px;
+    }
+
+    .font-pair{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.04);
+      color: var(--text);
+      font: 600 12px/1 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    html.theme-dark .chip{ background: rgba(255,255,255,.06); }
+
+    .preview{
+      border-radius: 16px;
+      border: 1px solid var(--preview-border);
+      background: var(--preview-bg); /* fixed-neutral per requirement */
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .preview *{
+      /* Scope generated fonts ONLY inside preview */
+      font-feature-settings: "kern";
+    }
+
+    .preview h1{
+      margin: 0;
+      font-family: var(--gen-heading-font);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(22px, 3.4vw, 34px);
+      line-height: 1.05;
+      color: #111827; /* keep preview readable/neutral */
+    }
+
+    .preview h2{
+      margin: 10px 0 0;
+      font-family: var(--gen-heading-font);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-size: 16px;
+      color: #374151;
+    }
+
+    .preview p{
+      margin: 10px 0 0;
+      font-family: var(--gen-body-font);
+      font-weight: 400;
+      font-size: 15px;
+      color: #374151;
+      max-width: 66ch;
+    }
+
+    .preview .btn-sample{
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid rgba(17,24,39,.15);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 12px;
+      font: 600 14px/1 var(--gen-body-font);
+      cursor: pointer;
+      transition: transform var(--trans-fast), box-shadow var(--trans);
+    }
+
+    .preview .btn-sample:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+    .preview .btn-sample:focus-visible{ outline: none; box-shadow: 0 0 0 3px rgba(17,24,39,.20); }
+
+    /* Favorites panel */
+    aside .card-body{ padding: 12px 12px 14px; }
+    .favorites{
+      display: grid;
+      gap: 10px;
+    }
+    .fav-empty{
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 6px;
+    }
+
+    .fav-item{
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .fav-top{
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fav-title{
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .fav-title strong{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .fav-title span{
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .mini-swatches{
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini{
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.12);
+    }
+
+    .fav-actions{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon{
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+    }
+
+    /* Dialog (Export JSON) */
+    dialog{
+      width: min(520px, calc(100% - 24px));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      /* background: var(--surface); */
+      color: var(--text);
+      box-shadow: var(--shadow);
+      padding: 0;
+      position: fixed;                 /* helps in browsers with imperfect dialog stacking */
+      inset: 0;
+      margin: auto;
+      z-index: 9999;                   /* explicit, even though showModal() is top-layer */
+      background: var(--modal-surface);
+    }
+    dialog::backdrop{ background: rgba(0,0,0,.55); }
+
+    .dlg-head{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dlg-head strong{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    .dlg-body{
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .codebox{
+      border: 1px solid var(--border);
+      /* background: rgba(0,0,0,.04); */
+      background: var(--modal-surface-2);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: var(--text);
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre;
+    }
+    html.theme-dark .codebox{ background: rgba(255,255,255,.06); }
+
+    .dlg-actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    /* Toast / live region helper */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      font: 600 13px/1 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--trans), transform var(--trans);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* Subtle swap animations: swatches + preview fade/slide */
+    .anim-swap{
+      transition: opacity var(--trans), transform var(--trans);
+      will-change: opacity, transform;
+    }
+    .anim-swap.is-out{
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .anim-swap.is-in{
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    footer{
+      padding: 16px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; }
+      .btn, .pill, .swatch, .toggle, .toast, .anim-swap, .preview .btn-sample{
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <div class="container">
+    <header>
+      <div class="brand" aria-label="App title">
+        <h1>Random Aesthetic Generator</h1>
+        <p>Generate cohesive palettes + Google Font pairings. Save favorites, export CSS/JSON.</p>
+      </div>
+
+      <div class="top-actions">
+        <div class="switch" role="group" aria-label="Theme toggle">
+          <label for="themeToggle">Dark UI</label>
+          <!-- ARIA switch semantics for screen readers -->
+          <button id="themeToggle" class="toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode"></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" aria-label="Aesthetic generator main content">
+      <section class="stack" aria-label="Generator area">
+        <!-- Controls -->
+        <section class="card" aria-label="Controls">
+          <div class="card-header">
+            <h2>Controls</h2>
+            <div class="meta" id="currentLabel">Loaded: Minimal</div>
+          </div>
+          <div class="card-body">
+            <div class="controls">
+              <div class="pillset" aria-label="Curated defaults">
+                <button class="pill" type="button" data-default="Minimal" aria-pressed="true">Minimal</button>
+                <button class="pill" type="button" data-default="Playful" aria-pressed="false">Playful</button>
+                <button class="pill" type="button" data-default="Bold" aria-pressed="false">Bold</button>
+              </div>
+
+              <div class="control-row" aria-label="Primary actions">
+                <button id="shuffleBtn" class="btn btn-primary" type="button" aria-label="Shuffle palette and fonts (Space)">
+                  <span class="icon" aria-hidden="true">
+                    <!-- shuffle icon -->
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M16 3h5v5"></path>
+                      <path d="M4 20l5-5"></path>
+                      <path d="M21 3l-7 7"></path>
+                      <path d="M16 21h5v-5"></path>
+                      <path d="M15 15l6 6"></path>
+                      <path d="M4 4l5 5"></path>
+                      <path d="M9 9l5 5"></path>
+                    </svg>
+                  </span>
+                  Shuffle <span class="kbd" aria-hidden="true">Space</span>
+                </button>
+
+                <button id="saveBtn" class="btn" type="button" aria-label="Save favorite (S)">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </span>
+                  Save <span class="kbd" aria-hidden="true">S</span>
+                </button>
+
+                <button id="copyCssBtn" class="btn" type="button" aria-label="Copy CSS variables (C)">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                      <rect x="2" y="2" width="13" height="13" rx="2"></rect>
+                    </svg>
+                  </span>
+                  Copy CSS <span class="kbd" aria-hidden="true">C</span>
+                </button>
+
+                <button id="exportJsonBtn" class="btn btn-ghost" type="button" aria-haspopup="dialog" aria-controls="jsonDialog">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3v12"></path>
+                      <path d="M8 11l4 4 4-4"></path>
+                      <path d="M4 21h16"></path>
+                    </svg>
+                  </span>
+                  Export JSON
+                </button>
+              </div>
+
+              <div class="hint" aria-label="Keyboard hint">
+                <span>Tip: click any swatch to copy its HEX.</span>
+                <span class="copy-tag" aria-hidden="true">Shortcuts: <span class="kbd">Space</span> <span class="kbd">S</span> <span class="kbd">C</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Palette -->
+        <section class="card" aria-label="Palette">
+          <div class="card-header">
+            <h2>Palette</h2>
+            <div class="meta" id="paletteMeta">5 colors</div>
+          </div>
+          <div class="card-body">
+            <div id="swatches" class="swatches anim-swap is-in" aria-label="Color swatches"></div>
+          </div>
+        </section>
+
+        <!-- Font pairing + preview -->
+        <section class="card" aria-label="Font pairing and preview">
+          <div class="card-header">
+            <h2>Font Pairing</h2>
+            <div class="meta" id="fontMeta">Google Fonts</div>
+          </div>
+          <div class="card-body">
+            <div class="font-row">
+              <div class="font-pair" aria-label="Selected fonts">
+                <span class="chip" id="headingFontChip">Heading: —</span>
+                <span class="chip" id="bodyFontChip">Body: —</span>
+              </div>
+
+              <div id="preview" class="preview anim-swap is-in" aria-label="Live preview">
+                <h1>Headline that feels cohesive</h1>
+                <h2>Subhead that supports the tone</h2>
+                <p>
+                  This preview is intentionally neutral: it showcases typography and hierarchy without letting the app UI
+                  “style” your generated palette. Use the palette in your own designs via CSS variables or JSON export.
+                </p>
+                <button class="btn-sample" type="button">Sample Button</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Favorites -->
+      <aside aria-label="Favorites">
+        <section class="card">
+          <div class="card-header">
+            <h2>Favorites</h2>
+            <div class="meta" id="favMeta">0 saved</div>
+          </div>
+          <div class="card-body">
+            <div id="favorites" class="favorites" aria-label="Saved combinations"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer aria-label="Footer">
+      <span>
+        Keyboard: <strong>Space</strong> Shuffle · <strong>S</strong> Save · <strong>C</strong> Copy CSS
+      </span>
+      <span>
+        Fonts via Google Fonts (CSS). No frameworks. Static-only. © You.
+      </span>
+    </footer>
+  </div>
+
+  <!-- Export JSON dialog -->
+  <dialog id="jsonDialog" aria-labelledby="jsonTitle">
+    <div class="dlg-head">
+      <strong id="jsonTitle">Export JSON</strong>
+      <button class="btn btn-ghost" type="button" id="closeJsonDialog" aria-label="Close dialog">Close</button>
+    </div>
+    <div class="dlg-body">
+      <div class="hint">
+        <span>Copy or download the current combination.</span>
+        <span class="sr-only" id="jsonHelp">Use the buttons below to copy JSON to clipboard or download as a file.</span>
+      </div>
+      <pre class="codebox" id="jsonCode" aria-label="JSON preview"></pre>
+      <div class="dlg-actions">
+        <button class="btn" type="button" id="copyJsonBtn">Copy JSON</button>
+        <button class="btn btn-primary" type="button" id="downloadJsonBtn">Download .json</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Live region + toast (single source of truth for announcements) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Generated Google Fonts link is injected lazily here -->
+  <link id="gf-generated" rel="stylesheet" href="" media="print" />
+
+  <script defer>
+    /* ============================================================
+       Random Aesthetic Generator (Static)
+       - Palette: 4–6 colors, cohesive (algorithmic + curated)
+       - Fonts: curated Google Fonts list + known-good pairings
+       - Favorites: localStorage aesthetic.favorites (array)
+       - Settings: localStorage aesthetic.settings (theme)
+       - Exports: CSS variables (copy) + JSON (copy/download)
+       - Accessibility: keyboard, focus, ARIA, WCAG contrast badges
+       Notes:
+       - UI chrome never adopts generated palette; preview stays neutral.
+       - Google Fonts are loaded lazily per selected pair by injecting a <link>.
+       ============================================================ */
+
+    // ----------------------------
+    // DOM helpers
+    // ----------------------------
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    // ----------------------------
+    // Storage keys (as required)
+    // ----------------------------
+    const LS_FAV = "aesthetic.favorites";
+    const LS_SETTINGS = "aesthetic.settings";
+
+    // ----------------------------
+    // Curated defaults (start non-empty)
+    // Minimal must be the first render (acceptance criteria)
+    // ----------------------------
+    const DEFAULTS = {
+      Minimal: {
+        label: "Minimal",
+        palette: ["#111827", "#374151", "#9CA3AF", "#E5E7EB", "#F9FAFB"],
+        fonts: { heading: "DM Sans", body: "Source Sans 3", headingWeights: [600,700], bodyWeights: [400,600] }
+      },
+      Playful: {
+        label: "Playful",
+        palette: ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#1F2937"],
+        fonts: { heading: "Bree Serif", body: "Nunito", headingWeights: [400], bodyWeights: [400,700] }
+      },
+      Bold: {
+        label: "Bold",
+        palette: ["#0B1021", "#7C3AED", "#22C55E", "#F97316", "#F8FAFC"],
+        fonts: { heading: "Space Grotesk", body: "Inter", headingWeights: [600,700], bodyWeights: [400,600] }
+      }
+    };
+
+    // ----------------------------
+    // Curated fonts + known-good pairings
+    // Keep this list small for quality + performance.
+    // ----------------------------
+    const FONT_LIBRARY = [
+      // Sans
+      { name: "Inter", weights: [400,600,700] },
+      { name: "Source Sans 3", weights: [400,600] },
+      { name: "DM Sans", weights: [400,500,700] },
+      { name: "Manrope", weights: [400,600,700] },
+      { name: "Plus Jakarta Sans", weights: [400,600,700] },
+      { name: "Work Sans", weights: [400,600,700] },
+      { name: "Nunito", weights: [400,700] },
+      { name: "Rubik", weights: [400,600,700] },
+
+      // Serif
+      { name: "Merriweather", weights: [400,700] },
+      { name: "Playfair Display", weights: [600,700] },
+      { name: "Bree Serif", weights: [400] },
+
+      // Display / modern
+      { name: "Space Grotesk", weights: [500,600,700] },
+      { name: "Oswald", weights: [400,600] },
+      { name: "Montserrat", weights: [500,600,700] },
+      { name: "Poppins", weights: [400,600,700] }
+    ];
+
+    // Pairings are biased toward legible body fonts + distinct headings.
+    // (Randomizing from this set avoids “bad” combos.)
+    const FONT_PAIRINGS = [
+      { heading: "Playfair Display", body: "Source Sans 3" },
+      { heading: "Space Grotesk", body: "Inter" },
+      { heading: "Montserrat", body: "Source Sans 3" },
+      { heading: "Oswald", body: "Inter" },
+      { heading: "Bree Serif", body: "Nunito" },
+      { heading: "Merriweather", body: "Work Sans" },
+      { heading: "DM Sans", body: "Source Sans 3" },
+      { heading: "Poppins", body: "Inter" },
+      { heading: "Manrope", body: "Merriweather" },
+      { heading: "Plus Jakarta Sans", body: "Inter" },
+      { heading: "Rubik", body: "Source Sans 3" }
+    ];
+
+    // Optional curated palettes to blend with algorithmic generation
+    const CURATED_PALETTES = [
+      ["#0F172A", "#334155", "#94A3B8", "#E2E8F0", "#F8FAFC"],
+      ["#111827", "#2563EB", "#10B981", "#F59E0B", "#F9FAFB"],
+      ["#201A3A", "#7C3AED", "#F472B6", "#22C55E", "#F8FAFC"],
+      ["#0B1021", "#EF4444", "#F97316", "#EAB308", "#F8FAFC"],
+      ["#0A0A0A", "#2DD4BF", "#60A5FA", "#F472B6", "#FAFAFA"]
+    ];
+
+    // ----------------------------
+    // State
+    // ----------------------------
+    const state = {
+      label: "Minimal",
+      palette: DEFAULTS.Minimal.palette.slice(),
+      fonts: { ...DEFAULTS.Minimal.fonts }
+    };
+
+    // ----------------------------
+    // Elements
+    // ----------------------------
+    const el = {
+      themeToggle: $("#themeToggle"),
+      currentLabel: $("#currentLabel"),
+      paletteMeta: $("#paletteMeta"),
+      swatches: $("#swatches"),
+      headingChip: $("#headingFontChip"),
+      bodyChip: $("#bodyFontChip"),
+      preview: $("#preview"),
+      shuffleBtn: $("#shuffleBtn"),
+      saveBtn: $("#saveBtn"),
+      copyCssBtn: $("#copyCssBtn"),
+      exportJsonBtn: $("#exportJsonBtn"),
+      jsonDialog: $("#jsonDialog"),
+      closeJsonDialog: $("#closeJsonDialog"),
+      jsonCode: $("#jsonCode"),
+      copyJsonBtn: $("#copyJsonBtn"),
+      downloadJsonBtn: $("#downloadJsonBtn"),
+      favorites: $("#favorites"),
+      favMeta: $("#favMeta"),
+      toast: $("#toast"),
+      generatedFontLink: $("#gf-generated"),
+      defaultPills: $$(".pill")
+    };
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ----------------------------
+    // Color utilities
+    // ----------------------------
+    function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+
+    function hexToRgb(hex){
+      const h = hex.replace("#", "").trim();
+      const full = h.length === 3 ? h.split("").map(ch => ch + ch).join("") : h;
+      const int = parseInt(full, 16);
+      return {
+        r: (int >> 16) & 255,
+        g: (int >> 8) & 255,
+        b: int & 255
+      };
+    }
+
+    function rgbToHex({r,g,b}){
+      const to = (v) => v.toString(16).padStart(2,"0");
+      return `#${to(r)}${to(g)}${to(b)}`.toUpperCase();
+    }
+
+    function hslToRgb(h, s, l){
+      // h: 0..360, s/l: 0..100
+      s /= 100; l /= 100;
+      const c = (1 - Math.abs(2*l - 1)) * s;
+      const hp = (h % 360) / 60;
+      const x = c * (1 - Math.abs((hp % 2) - 1));
+      let [r1,g1,b1] = [0,0,0];
+
+      if (0 <= hp && hp < 1) [r1,g1,b1] = [c,x,0];
+      else if (1 <= hp && hp < 2) [r1,g1,b1] = [x,c,0];
+      else if (2 <= hp && hp < 3) [r1,g1,b1] = [0,c,x];
+      else if (3 <= hp && hp < 4) [r1,g1,b1] = [0,x,c];
+      else if (4 <= hp && hp < 5) [r1,g1,b1] = [x,0,c];
+      else if (5 <= hp && hp < 6) [r1,g1,b1] = [c,0,x];
+
+      const m = l - c/2;
+      return {
+        r: Math.round((r1 + m) * 255),
+        g: Math.round((g1 + m) * 255),
+        b: Math.round((b1 + m) * 255)
+      };
+    }
+
+    // ----------------------------
+    // WCAG contrast checker (WCAG 2.1)
+    // ratio = (L1 + 0.05) / (L2 + 0.05)
+    // where L1 is lighter luminance.
+    // ----------------------------
+    function srgbToLinear(c){
+      c /= 255;
+      return (c <= 0.03928) ? (c / 12.92) : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+
+    function relativeLuminance(hex){
+      const {r,g,b} = hexToRgb(hex);
+      const R = srgbToLinear(r);
+      const G = srgbToLinear(g);
+      const B = srgbToLinear(b);
+      return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+    }
+
+    function checkContrast(hexA, hexB){
+      const L1 = relativeLuminance(hexA);
+      const L2 = relativeLuminance(hexB);
+      const lighter = Math.max(L1, L2);
+      const darker = Math.min(L1, L2);
+      const ratio = (lighter + 0.05) / (darker + 0.05);
+      return ratio;
+    }
+
+    // ----------------------------
+    // Random palette generator (4–6 colors)
+    // Strategy:
+    // - Either pick from curated list or generate an HSL-based “scheme”
+    // - Keep it cohesive by anchoring around a base hue (analogous / complement / triad)
+    // - Ensure at least one dark-ish and one light-ish for usable ranges.
+    // ----------------------------
+    function getRandomPalette(){
+      const useCurated = Math.random() < 0.4; // 40% curated, 60% algorithmic
+      const count = 4 + Math.floor(Math.random() * 3); // 4..6
+
+      if (useCurated){
+        const base = CURATED_PALETTES[Math.floor(Math.random() * CURATED_PALETTES.length)];
+        // If count differs, slice or pad by generating tonal variants (simple and stable)
+        if (base.length === count) return base.slice();
+        if (base.length > count) return base.slice(0, count);
+        const out = base.slice();
+        while (out.length < count){
+          const src = out[out.length - 1] || out[0];
+          const {r,g,b} = hexToRgb(src);
+          // Slightly nudge brightness to create a related tone (keeps cohesion)
+          const nudged = {
+            r: clamp(r + (Math.random() < 0.5 ? -18 : 18), 0, 255),
+            g: clamp(g + (Math.random() < 0.5 ? -18 : 18), 0, 255),
+            b: clamp(b + (Math.random() < 0.5 ? -18 : 18), 0, 255)
+          };
+          out.push(rgbToHex(nudged));
+        }
+        return out;
+      }
+
+      const scheme = ["analogous", "complement", "triad"][Math.floor(Math.random() * 3)];
+      const baseHue = Math.floor(Math.random() * 360);
+
+      // Pick hue offsets by scheme
+      let offsets;
+      if (scheme === "analogous") offsets = [0, 18, 36, 220, 250, 280];
+      else if (scheme === "complement") offsets = [0, 12, 180, 192, 210, 330];
+      else offsets = [0, 120, 240, 18, 138, 258]; // triad + adjacent accents
+
+      // Build HSL colors with varied lightness/saturation for usability
+      const satBase = 62 + Math.floor(Math.random() * 18); // 62..79
+      const lightnessSteps = [
+        22 + Math.floor(Math.random() * 6),  // dark anchor
+        36 + Math.floor(Math.random() * 6),  // deep
+        52 + Math.floor(Math.random() * 6),  // mid
+        68 + Math.floor(Math.random() * 6),  // light
+        84 + Math.floor(Math.random() * 6),  // very light
+        44 + Math.floor(Math.random() * 6)   // extra mid for 6 colors
+      ];
+
+      const palette = [];
+      for (let i = 0; i < count; i++){
+        const hue = (baseHue + offsets[i]) % 360;
+        const s = clamp(satBase + (i === 0 ? -14 : (i === count-1 ? -18 : 0)), 35, 85);
+        const l = clamp(lightnessSteps[i], 12, 92);
+        palette.push(rgbToHex(hslToRgb(hue, s, l)));
+      }
+
+      // Light cleanup: avoid exact duplicates in rare cases
+      return Array.from(new Set(palette)).slice(0, count);
+    }
+
+    // ----------------------------
+    // Font pairing picker
+    // ----------------------------
+    function pickFontPair(){
+      const pair = FONT_PAIRINGS[Math.floor(Math.random() * FONT_PAIRINGS.length)];
+      // Lookup weight sets; if missing, fall back to sensible defaults
+      const h = FONT_LIBRARY.find(f => f.name === pair.heading);
+      const b = FONT_LIBRARY.find(f => f.name === pair.body);
+      return {
+        heading: pair.heading,
+        body: pair.body,
+        headingWeights: h ? h.weights : [600,700],
+        bodyWeights: b ? b.weights : [400,600]
+      };
+    }
+
+    // ----------------------------
+    // Dynamic Google Fonts loader
+    // Inject a single <link> that only loads the selected families & weights.
+    // Note: We set media="print" first to avoid render-blocking, then switch to "all" on load.
+    // ----------------------------
+    function applyFonts(fonts){
+      const fam = (name, weights) => {
+        const qName = encodeURIComponent(name).replace(/%20/g, "+");
+        const uniq = Array.from(new Set(weights)).sort((a,b)=>a-b).join(";");
+        return `family=${qName}:wght@${uniq}`;
+      };
+
+      const href =
+        `https://fonts.googleapis.com/css2?` +
+        `${fam(fonts.heading, fonts.headingWeights || [600,700])}&` +
+        `${fam(fonts.body, fonts.bodyWeights || [400,600])}&display=swap`;
+
+      el.generatedFontLink.setAttribute("href", href);
+      el.generatedFontLink.media = "print";
+      // Some browsers won't fire load for cached resources reliably, but this is acceptable for static use.
+      el.generatedFontLink.onload = () => { el.generatedFontLink.media = "all"; };
+
+      // Scope to preview only via CSS variables
+      document.documentElement.style.setProperty("--gen-heading-font", `"${fonts.heading}", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial`);
+      document.documentElement.style.setProperty("--gen-body-font", `"${fonts.body}", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial`);
+    }
+
+    // ----------------------------
+    // Rendering
+    // ----------------------------
+    function animateSwap(node, renderFn){
+      // Small fade/slide between states; respects reduced motion.
+      if (prefersReducedMotion){
+        renderFn();
+        return;
+      }
+      node.classList.remove("is-in");
+      node.classList.add("is-out");
+      window.setTimeout(() => {
+        renderFn();
+        node.classList.remove("is-out");
+        node.classList.add("is-in");
+      }, 160);
+    }
+
+    function renderPalette(palette){
+      el.paletteMeta.textContent = `${palette.length} color${palette.length === 1 ? "" : "s"}`;
+
+      const frag = document.createDocumentFragment();
+
+      palette.forEach((hex, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch";
+        btn.dataset.hex = hex;
+        btn.setAttribute("aria-label", `Copy ${hex} to clipboard`);
+        btn.setAttribute("title", "Copy HEX");
+
+        const color = document.createElement("div");
+        color.className = "swatch-color";
+        color.style.background = hex;
+
+        const meta = document.createElement("div");
+        meta.className = "swatch-meta";
+
+        const code = document.createElement("div");
+        code.className = "hex";
+        code.textContent = hex;
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.innerHTML = `<span>Swatch ${idx+1}</span><span class="copy-tag" aria-hidden="true">Click to copy</span>`;
+
+        // Contrast badges vs white and black (AA normal text: 4.5)
+        const badges = document.createElement("div");
+        badges.className = "badges";
+
+        const ratioWhite = checkContrast(hex, "#FFFFFF");
+        const ratioBlack = checkContrast(hex, "#000000");
+        badges.appendChild(makeContrastBadge("White", ratioWhite));
+        badges.appendChild(makeContrastBadge("Black", ratioBlack));
+
+        meta.appendChild(code);
+        meta.appendChild(hint);
+        meta.appendChild(badges);
+
+        btn.appendChild(color);
+        btn.appendChild(meta);
+
+        // Click/keyboard activation copies hex
+        btn.addEventListener("click", () => copyHex(hex));
+
+        frag.appendChild(btn);
+      });
+
+      // Replace children in one go (minimize layout thrash)
+      el.swatches.replaceChildren(frag);
+    }
+
+    function makeContrastBadge(against, ratio){
+      const pass = ratio >= 4.5;
+      const span = document.createElement("span");
+      span.className = `badge ${pass ? "badge-pass" : "badge-fail"}`;
+      // Screen-reader friendly summary
+      span.setAttribute(
+        "aria-label",
+        `Contrast against ${against}: ${ratio.toFixed(2)} to 1, ${pass ? "passes" : "fails"} AA for normal text`
+      );
+      span.innerHTML = `AA on <strong>${against}</strong>: ${pass ? "Pass" : "Fail"} <span class="sr-only">(${ratio.toFixed(2)}:1)</span>`;
+      return span;
+    }
+
+    function renderPreview(fonts){
+      el.headingChip.textContent = `Heading: ${fonts.heading}`;
+      el.bodyChip.textContent = `Body: ${fonts.body}`;
+    }
+
+    // ----------------------------
+    // Favorites (localStorage)
+    // ----------------------------
+    function loadFavorites(){
+      try{
+        const raw = localStorage.getItem(LS_FAV);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      }catch{
+        return [];
+      }
+    }
+
+    function saveFavorites(list){
+      localStorage.setItem(LS_FAV, JSON.stringify(list));
+    }
+
+    function signatureOf(current){
+      // A stable signature prevents duplicates and makes "already saved" easy to detect.
+      return JSON.stringify({
+        palette: current.palette.map(x => x.toUpperCase()),
+        fonts: { heading: current.fonts.heading, body: current.fonts.body }
+      });
+    }
+
+    function saveFavorite(){
+      const list = loadFavorites();
+      const sig = signatureOf(state);
+      const exists = list.some(item => item.sig === sig);
+      if (exists){
+        announce("Already saved.");
+        return;
+      }
+
+      const item = {
+        id: cryptoId(),
+        createdAt: new Date().toISOString(),
+        label: state.label && state.label !== "Random" ? state.label : "Favorite",
+        palette: state.palette.slice(),
+        fonts: { heading: state.fonts.heading, body: state.fonts.body },
+        sig
+      };
+
+      list.unshift(item);
+      saveFavorites(list);
+      renderFavorites();
+      announce("Saved to Favorites.");
+    }
+
+    function deleteFavorite(id){
+      const list = loadFavorites().filter(x => x.id !== id);
+      saveFavorites(list);
+      renderFavorites();
+      announce("Deleted favorite.");
+    }
+
+    function applyFavorite(item){
+      setState({
+        label: "Favorite",
+        palette: item.palette.slice(),
+        fonts: { ...state.fonts, heading: item.fonts.heading, body: item.fonts.body }
+      });
+      announce("Applied favorite.");
+    }
+
+    function renderFavorites(){
+      const list = loadFavorites();
+      el.favMeta.textContent = `${list.length} saved`;
+      if (!list.length){
+        el.favorites.innerHTML = `<div class="fav-empty">No favorites yet. Press <span class="kbd">S</span> to save the current combination.</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+
+      list.forEach((item) => {
+        const wrap = document.createElement("div");
+        wrap.className = "fav-item";
+
+        const top = document.createElement("div");
+        top.className = "fav-top";
+
+        const title = document.createElement("div");
+        title.className = "fav-title";
+        const when = formatWhen(item.createdAt);
+        title.innerHTML = `<strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.fonts.heading)} + ${escapeHtml(item.fonts.body)} · ${when}</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "fav-actions";
+
+        const applyBtn = document.createElement("button");
+        applyBtn.className = "btn";
+        applyBtn.type = "button";
+        applyBtn.textContent = "Apply";
+        applyBtn.setAttribute("aria-label", "Apply this favorite");
+        applyBtn.addEventListener("click", () => applyFavorite(item));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-danger";
+        delBtn.type = "button";
+        delBtn.textContent = "Delete";
+        delBtn.setAttribute("aria-label", "Delete this favorite");
+        delBtn.addEventListener("click", () => deleteFavorite(item.id));
+
+        actions.appendChild(applyBtn);
+        actions.appendChild(delBtn);
+
+        top.appendChild(title);
+        top.appendChild(actions);
+
+        const minis = document.createElement("div");
+        minis.className = "mini-swatches";
+        minis.setAttribute("aria-hidden", "true");
+        (item.palette || []).slice(0, 6).forEach((hex) => {
+          const dot = document.createElement("div");
+          dot.className = "mini";
+          dot.style.background = hex;
+          minis.appendChild(dot);
+        });
+
+        wrap.appendChild(top);
+        wrap.appendChild(minis);
+
+        frag.appendChild(wrap);
+      });
+
+      el.favorites.replaceChildren(frag);
+    }
+
+    // ----------------------------
+    // Exports
+    // ----------------------------
+    function exportCSSVars(){
+      const lines = [];
+      lines.push(`:root {`);
+      state.palette.forEach((hex, i) => {
+        lines.push(`  --color-${i+1}: ${hex};`);
+      });
+      lines.push(`  --font-heading: "${state.fonts.heading}";`);
+      lines.push(`  --font-body: "${state.fonts.body}";`);
+      lines.push(`}`);
+      return lines.join("\n");
+    }
+
+    function exportJSON(){
+      return {
+        palette: state.palette.slice(),
+        fonts: { heading: state.fonts.heading, body: state.fonts.body }
+      };
+    }
+
+    // ----------------------------
+    // Clipboard (with fallback)
+    // ----------------------------
+    async function copyText(text){
+      // Prefer the modern API
+      try{
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      }catch{
+        // fall back below
+      }
+
+      // Fallback: hidden textarea + execCommand
+      try{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }catch{
+        return false;
+      }
+    }
+
+    async function copyHex(hex){
+      const ok = await copyText(hex);
+      announce(ok ? `Copied ${hex}` : `Could not copy ${hex}`);
+    }
+
+    // ----------------------------
+    // Theme persistence
+    // ----------------------------
+    function loadSettings(){
+      try{
+        const raw = localStorage.getItem(LS_SETTINGS);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && (parsed.theme === "dark" || parsed.theme === "light")) return parsed;
+      }catch{}
+      // Default: follow system preference, but store once user toggles.
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return { theme: systemDark ? "dark" : "light" };
+    }
+
+    function saveSettings(settings){
+      localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+    }
+
+    function applyTheme(theme){
+      const html = document.documentElement;
+      html.classList.toggle("theme-dark", theme === "dark");
+      html.classList.toggle("theme-light", theme !== "dark");
+      el.themeToggle.setAttribute("aria-checked", theme === "dark" ? "true" : "false");
+    }
+
+    // ----------------------------
+    // State updates
+    // ----------------------------
+    function setState(next){
+      state.label = next.label ?? state.label;
+      state.palette = next.palette ? next.palette.slice() : state.palette;
+      state.fonts = next.fonts ? { ...state.fonts, ...next.fonts } : state.fonts;
+
+      el.currentLabel.textContent = `Loaded: ${state.label}`;
+
+      // Animate swap for palette and preview for polish
+      animateSwap(el.swatches, () => renderPalette(state.palette));
+      renderPreview(state.fonts);
+      applyFonts(state.fonts);
+    }
+
+    function shuffle(){
+      setState({
+        label: "Random",
+        palette: getRandomPalette(),
+        fonts: pickFontPair()
+      });
+      setDefaultPillPressed(null);
+      announce("Shuffled palette and fonts.");
+    }
+
+    // ----------------------------
+    // Defaults UI
+    // ----------------------------
+    function setDefaultPillPressed(name){
+      el.defaultPills.forEach(p => {
+        const pressed = name && p.dataset.default === name;
+        p.setAttribute("aria-pressed", pressed ? "true" : "false");
+      });
+    }
+
+    // ----------------------------
+    // JSON dialog
+    // ----------------------------
+    function openJsonDialog(){
+      const json = exportJSON();
+      const pretty = JSON.stringify(json, null, 2);
+      el.jsonCode.textContent = pretty;
+      el.jsonDialog.showModal();
+    }
+
+    function closeJsonDialog(){
+      el.jsonDialog.close();
+    }
+
+    function downloadJson(){
+      const json = exportJSON();
+      const blob = new Blob([JSON.stringify(json, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `aesthetic-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      announce("Downloaded JSON.");
+    }
+
+    // ----------------------------
+    // Toast / announcements
+    // ----------------------------
+    let toastTimer = null;
+    function announce(message){
+      el.toast.textContent = message;
+      el.toast.classList.add("show");
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => el.toast.classList.remove("show"), prefersReducedMotion ? 1200 : 1600);
+    }
+
+    // ----------------------------
+    // Keyboard shortcuts
+    // Space = Shuffle
+    // S = Save current
+    // C = Copy CSS variables
+    // Guard: ignore when typing in inputs/textarea or when dialog is open.
+    // ----------------------------
+    function isTypingTarget(target){
+      if (!target) return false;
+      const tag = (target.tagName || "").toLowerCase();
+      return tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable;
+    }
+
+    function onKeydown(e){
+      // If a modal dialog is open, let it handle keys (Escape etc.)
+      if (el.jsonDialog.open) return;
+      if (isTypingTarget(e.target)) return;
+
+      const k = e.key.toLowerCase();
+
+      if (e.code === "Space"){
+        e.preventDefault(); // prevent page scroll
+        shuffle();
+      }else if (k === "s"){
+        e.preventDefault();
+        saveFavorite();
+      }else if (k === "c"){
+        e.preventDefault();
+        copyText(exportCSSVars()).then(ok => announce(ok ? "Copied CSS variables." : "Could not copy CSS variables."));
+      }
+    }
+
+    // ----------------------------
+    // Misc helpers
+    // ----------------------------
+    function cryptoId(){
+      // Prefer crypto.randomUUID; fallback to a simple unique string
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return `id_${Math.random().toString(16).slice(2)}_${Date.now()}`;
+    }
+
+    function formatWhen(iso){
+      try{
+        const d = new Date(iso);
+        // Compact display, local time
+        return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+      }catch{
+        return "—";
+      }
+    }
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#039;"
+      }[m]));
+    }
+
+    // ----------------------------
+    // Wire up events
+    // ----------------------------
+    function init(){
+      // Theme init
+      const settings = loadSettings();
+      applyTheme(settings.theme);
+
+      el.themeToggle.addEventListener("click", () => {
+        const nowDark = document.documentElement.classList.contains("theme-dark");
+        const next = nowDark ? "light" : "dark";
+        applyTheme(next);
+        saveSettings({ theme: next });
+        announce(`UI mode: ${next}`);
+      });
+
+      // Controls
+      el.shuffleBtn.addEventListener("click", shuffle);
+      el.saveBtn.addEventListener("click", saveFavorite);
+
+      el.copyCssBtn.addEventListener("click", async () => {
+        const ok = await copyText(exportCSSVars());
+        announce(ok ? "Copied CSS variables." : "Could not copy CSS variables.");
+      });
+
+      el.exportJsonBtn.addEventListener("click", openJsonDialog);
+      el.closeJsonDialog.addEventListener("click", closeJsonDialog);
+      el.jsonDialog.addEventListener("click", (e) => {
+        // Click outside dialog content closes (common UX)
+        const rect = el.jsonDialog.getBoundingClientRect();
+        const inDialog = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        if (!inDialog) closeJsonDialog();
+      });
+
+      el.copyJsonBtn.addEventListener("click", async () => {
+        const ok = await copyText(JSON.stringify(exportJSON(), null, 2));
+        announce(ok ? "Copied JSON." : "Could not copy JSON.");
+      });
+
+      el.downloadJsonBtn.addEventListener("click", downloadJson);
+
+      // Defaults
+      el.defaultPills.forEach(p => {
+        p.addEventListener("click", () => {
+          const name = p.dataset.default;
+          const def = DEFAULTS[name];
+          if (!def) return;
+          setDefaultPillPressed(name);
+          setState({ label: def.label, palette: def.palette, fonts: def.fonts });
+          announce(`Loaded ${name}.`);
+        });
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", onKeydown);
+
+      // Initial render: Minimal default (required)
+      setDefaultPillPressed("Minimal");
+      setState(DEFAULTS.Minimal);
+      renderFavorites();
+    }
+
+    init();
+  </script>
+</body>
+</html>
