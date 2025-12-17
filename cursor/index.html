@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pong</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">Pong: First to 7</div>
+    <div class="scoreboard">
+      <div class="score">
+        <span class="label">You</span>
+        <span id="playerScore" class="value">0</span>
+      </div>
+      <div class="score">
+        <span class="label">AI</span>
+        <span id="aiScore" class="value">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-area">
+    <canvas id="game" width="900" height="540" aria-label="Pong game area" role="img"></canvas>
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <p id="overlayMessage" class="overlay-text">Press Space to Start</p>
+        <button id="restartBtn" class="btn">Play Again</button>
+        <p class="hint">Controls: W / S or ↑ / ↓</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
